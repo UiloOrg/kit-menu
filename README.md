@@ -6,7 +6,6 @@
 
 - 分类：导航
 - 起始版本：0.1.0
-- 文档：[menu](../../../docs/components/menu.md)
 
 ## 安装
 
@@ -45,19 +44,19 @@ const items = [
 
 ### 属性
 
-| 属性           | 类型              | 默认值       | 说明         |
-| -------------- | ----------------- | ------------ | ------------ |
-| `items?`       | `MenuItem[]`      | `—`          | 菜单项。     |
-| `modelValue?`  | `string`          | `—`          | 当前选中项。 |
-| `orientation?` | `MenuOrientation` | `'vertical'` | 排列方向。   |
-| `label?`       | `string`          | `—`          | 可访问名称。 |
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `items?` | `MenuItem[]` | `—` | 菜单项。 |
+| `modelValue?` | `string` | `—` | 当前选中项。 |
+| `orientation?` | `MenuOrientation` | `'vertical'` | 排列方向。 |
+| `label?` | `string` | `—` | 可访问名称。 |
 
 ### 事件
 
-| 事件                | 参数            | 说明               |
-| ------------------- | --------------- | ------------------ |
-| `update:modelValue` | `[key: string]` | 选中项变化。       |
-| `select`            | `[key: string]` | 选中项变化后触发。 |
+| 事件 | 参数 | 说明 |
+| --- | --- | --- |
+| `update:modelValue` | `[key: string]` | 选中项变化。 |
+| `select` | `[key: string]` | 选中项变化后触发。 |
 
 ## 示例
 

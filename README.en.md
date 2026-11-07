@@ -6,7 +6,6 @@ Vertical navigation menu.
 
 - Category：Navigation
 - Since：0.1.0
-- Docs：[menu](../../../docs/en/components/menu.md)
 
 ## Install
 
@@ -45,19 +44,19 @@ const items = [
 
 ### Props
 
-| Prop           | Type              | Default      | Description      |
-| -------------- | ----------------- | ------------ | ---------------- |
-| `items?`       | `MenuItem[]`      | `—`          | Menu items.      |
-| `modelValue?`  | `string`          | `—`          | Active key.      |
-| `orientation?` | `MenuOrientation` | `'vertical'` | Orientation.     |
-| `label?`       | `string`          | `—`          | Accessible name. |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items?` | `MenuItem[]` | `—` | Menu items. |
+| `modelValue?` | `string` | `—` | Active key. |
+| `orientation?` | `MenuOrientation` | `'vertical'` | Orientation. |
+| `label?` | `string` | `—` | Accessible name. |
 
 ### Events
 
-| Event               | Payload         | Description                           |
-| ------------------- | --------------- | ------------------------------------- |
+| Event | Payload | Description |
+| --- | --- | --- |
 | `update:modelValue` | `[key: string]` | Emitted when the active item changes. |
-| `select`            | `[key: string]` | Emitted after selection changes.      |
+| `select` | `[key: string]` | Emitted after selection changes. |
 
 ## Examples
 
