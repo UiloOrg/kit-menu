@@ -1,0 +1,11 @@
+{
+  "meta.title": "Menu",
+  "meta.description": "Vertical navigation menu.",
+  "props.items": "Menu items.",
+  "props.modelValue": "Active key.",
+  "props.orientation": "Orientation.",
+  "props.label": "Accessible name.",
+  "events.update:modelValue": "Emitted when the active item changes.",
+  "events.select": "Emitted after selection changes.",
+  "examples.BasicDemo": "Basic usage"
+}
