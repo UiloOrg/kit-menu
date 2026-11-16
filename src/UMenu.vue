@@ -17,7 +17,11 @@ const select = (item: MenuItem): void => {
 </script>
 
 <template>
-  <nav class="u-menu" :class="`u-menu--${orientation}`" :aria-label="label || undefined">
+  <nav
+    class="u-menu"
+    :class="`u-menu--${orientation}`"
+    v-bind="label ? { 'aria-label': label } : {}"
+  >
     <ul class="u-menu__list" role="menu">
       <li v-for="item in items" :key="item.key" role="none">
         <button
