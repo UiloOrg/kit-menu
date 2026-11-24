@@ -1,11 +1,14 @@
 # UMenu 菜单
 
-> 自动生成，请修改 `src/*.types.ts` 的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+简体中文 | [English](https://github.com/UiloOrg/kit-menu/blob/main/README.en.md)
+
+> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
 
 纵向导航菜单。
 
 - 分类：导航
 - 起始版本：0.1.0
+- 仓库：[UiloOrg/kit-menu](https://github.com/UiloOrg/kit-menu)
 
 ## 安装
 
@@ -13,32 +16,71 @@
 pnpm add @uilo/kit-menu
 ```
 
-按需引入样式：
-
-```ts
-import '@uilo/kit-menu/style.css';
-```
-
 ## 使用
 
 ```vue
 <script setup lang="ts">
-import { ref } from 'vue';
+import { UAppAside, UAppHeader, UAppMain, UAppShell } from '@uilo/kit-app-shell';
+import { computed, ref } from 'vue';
 
 import { UMenu } from '@uilo/kit-menu';
 
-const active = ref('home');
 const items = [
-  { key: 'home', label: '首页' },
-  { key: 'apps', label: '应用' },
+  { key: 'overview', label: '概览' },
+  { key: 'activity', label: '动态' },
   { key: 'settings', label: '设置' },
 ];
+const active = ref('overview');
+const current = computed(() => items.find((item) => item.key === active.value)?.label ?? '');
 </script>
 
 <template>
-  <UMenu v-model="active" :items="items" label="主导航" />
+  <UAppShell class="layout">
+    <UAppHeader class="layout__header">工作台</UAppHeader>
+    <UAppShell>
+      <UAppAside class="layout__aside" width="160px">
+        <UMenu v-model="active" :items="items" label="主导航" />
+      </UAppAside>
+      <UAppMain class="layout__main">当前页面：{{ current }}</UAppMain>
+    </UAppShell>
+  </UAppShell>
 </template>
+
+<style scoped>
+.layout {
+  height: 220px;
+  overflow: hidden;
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-lg);
+}
+
+.layout__header {
+  display: flex;
+  align-items: center;
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+  border-bottom: 1px solid var(--uilo-color-border-default);
+}
+
+.layout__aside {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+  border-right: 1px solid var(--uilo-color-border-default);
+}
+
+.layout__main {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-surface);
+}
+</style>
 ```
+
+## 示例
+
+- `BasicDemo.vue`：基础用法
+- `HorizontalDemo.vue`：水平排列
+- `DisabledDemo.vue`：禁用项
+- `EventDemo.vue`：受控与选择事件
 
 ## API
 
@@ -58,6 +100,22 @@ const items = [
 | `update:modelValue` | `[key: string]` | 选中项变化。       |
 | `select`            | `[key: string]` | 选中项变化后触发。 |
 
-## 示例
+### 类型定义
 
-- `BasicDemo.vue`：基础用法
+#### `MenuItem`
+
+菜单项。
+
+| 字段        | 类型      | 默认值  | 说明       |
+| ----------- | --------- | ------- | ---------- |
+| `key`       | `string`  | `—`     | 唯一键。   |
+| `label`     | `string`  | `—`     | 可见文本。 |
+| `disabled?` | `boolean` | `false` | 是否禁用。 |
+
+#### `MenuOrientation`
+
+菜单方向。
+
+```ts
+'vertical' | 'horizontal';
+```
