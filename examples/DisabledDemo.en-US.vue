@@ -1,17 +1,57 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { UAppAside, UAppHeader, UAppMain, UAppShell } from '@uilo/kit-app-shell';
+import { computed, ref } from 'vue';
 
 import { UMenu } from '@uilo/kit-menu';
 
-const active = ref('profile');
 const items = [
   { key: 'profile', label: 'Profile' },
   { key: 'security', label: 'Security' },
   { key: 'billing', label: 'Billing', disabled: true },
   { key: 'team', label: 'Team', disabled: true },
 ];
+const active = ref('profile');
+const current = computed(() => items.find((item) => item.key === active.value)?.label ?? '');
 </script>
 
 <template>
-  <UMenu v-model="active" :items="items" label="Account settings" />
+  <UAppShell class="layout">
+    <UAppHeader class="layout__header">Account settings</UAppHeader>
+    <UAppShell>
+      <UAppAside class="layout__aside" width="180px">
+        <UMenu v-model="active" :items="items" label="Account navigation" />
+      </UAppAside>
+      <UAppMain class="layout__main"
+        >Current page: {{ current }} (Billing and Team are unavailable)</UAppMain
+      >
+    </UAppShell>
+  </UAppShell>
 </template>
+
+<style scoped>
+.layout {
+  height: 220px;
+  overflow: hidden;
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-lg);
+}
+
+.layout__header {
+  display: flex;
+  align-items: center;
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+  border-bottom: 1px solid var(--uilo-color-border-default);
+}
+
+.layout__aside {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+  border-right: 1px solid var(--uilo-color-border-default);
+}
+
+.layout__main {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-surface);
+}
+</style>

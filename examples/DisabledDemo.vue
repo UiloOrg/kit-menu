@@ -1,17 +1,55 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { UAppAside, UAppHeader, UAppMain, UAppShell } from '@uilo/kit-app-shell';
+import { computed, ref } from 'vue';
 
 import { UMenu } from '@uilo/kit-menu';
 
-const active = ref('profile');
 const items = [
   { key: 'profile', label: '个人资料' },
   { key: 'security', label: '安全设置' },
   { key: 'billing', label: '账单', disabled: true },
   { key: 'team', label: '团队', disabled: true },
 ];
+const active = ref('profile');
+const current = computed(() => items.find((item) => item.key === active.value)?.label ?? '');
 </script>
 
 <template>
-  <UMenu v-model="active" :items="items" label="账户设置" />
+  <UAppShell class="layout">
+    <UAppHeader class="layout__header">账户设置</UAppHeader>
+    <UAppShell>
+      <UAppAside class="layout__aside" width="180px">
+        <UMenu v-model="active" :items="items" label="账户导航" />
+      </UAppAside>
+      <UAppMain class="layout__main">当前页面：{{ current }}（账单与团队暂不可用）</UAppMain>
+    </UAppShell>
+  </UAppShell>
 </template>
+
+<style scoped>
+.layout {
+  height: 220px;
+  overflow: hidden;
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-lg);
+}
+
+.layout__header {
+  display: flex;
+  align-items: center;
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+  border-bottom: 1px solid var(--uilo-color-border-default);
+}
+
+.layout__aside {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+  border-right: 1px solid var(--uilo-color-border-default);
+}
+
+.layout__main {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-surface);
+}
+</style>

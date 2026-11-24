@@ -1,15 +1,16 @@
 <script setup lang="ts">
+import { UAppAside, UAppHeader, UAppMain, UAppShell } from '@uilo/kit-app-shell';
 import { ref } from 'vue';
 
 import { UMenu } from '@uilo/kit-menu';
 
-const active = ref('home');
-const lastSelected = ref('首页');
 const items = [
   { key: 'home', label: '首页' },
   { key: 'apps', label: '应用' },
   { key: 'settings', label: '设置' },
 ];
+const active = ref('home');
+const lastSelected = ref('首页');
 
 const onSelect = (key: string): void => {
   lastSelected.value = items.find((item) => item.key === key)?.label ?? key;
@@ -17,8 +18,41 @@ const onSelect = (key: string): void => {
 </script>
 
 <template>
-  <div>
-    <UMenu v-model="active" :items="items" label="主导航" @select="onSelect" />
-    <p>最近选择：{{ lastSelected }}</p>
-  </div>
+  <UAppShell class="layout">
+    <UAppHeader class="layout__header">主导航</UAppHeader>
+    <UAppShell>
+      <UAppAside class="layout__aside" width="160px">
+        <UMenu v-model="active" :items="items" label="主导航" @select="onSelect" />
+      </UAppAside>
+      <UAppMain class="layout__main">最近选择：{{ lastSelected }}</UAppMain>
+    </UAppShell>
+  </UAppShell>
 </template>
+
+<style scoped>
+.layout {
+  height: 220px;
+  overflow: hidden;
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-lg);
+}
+
+.layout__header {
+  display: flex;
+  align-items: center;
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+  border-bottom: 1px solid var(--uilo-color-border-default);
+}
+
+.layout__aside {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+  border-right: 1px solid var(--uilo-color-border-default);
+}
+
+.layout__main {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-surface);
+}
+</style>

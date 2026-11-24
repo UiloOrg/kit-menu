@@ -50,6 +50,7 @@
     "@uilo/cli-config": "^0.1.1",
     "@uilo/cli-docs": "^0.1.2",
     "@uilo/cli-rules": "^0.1.0",
+    "@uilo/kit-app-shell": "^0.1.1",
     "@uilo/lint-config": "^0.1.1",
     "@uilo/test-utils": "^0.1.0",
     "@vitejs/plugin-vue": "^5.2.1",
