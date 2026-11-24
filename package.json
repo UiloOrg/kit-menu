@@ -15,6 +15,14 @@
   "files": [
     "dist"
   ],
+  "uilo": {
+    "examplesOrder": [
+      "BasicDemo",
+      "HorizontalDemo",
+      "DisabledDemo",
+      "EventDemo"
+    ]
+  },
   "scripts": {
     "build": "vite build && vue-tsc --declaration --emitDeclarationOnly --outDir dist",
     "typecheck": "vue-tsc --noEmit",

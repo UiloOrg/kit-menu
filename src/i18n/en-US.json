@@ -7,5 +7,8 @@
   "props.label": "Accessible name.",
   "events.update:modelValue": "Emitted when the active item changes.",
   "events.select": "Emitted after selection changes.",
-  "examples.BasicDemo": "Basic usage"
+  "examples.BasicDemo": "Basic usage",
+  "examples.HorizontalDemo": "Horizontal orientation",
+  "examples.DisabledDemo": "Disabled items",
+  "examples.EventDemo": "Controlled with select event"
 }
