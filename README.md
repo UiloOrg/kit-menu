@@ -81,17 +81,19 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
 - `HorizontalDemo.en-US.vue`: Horizontal orientation
 - `DisabledDemo.en-US.vue`: Disabled items
 - `EventDemo.en-US.vue`: Controlled with select event
+- `IconDemo.en-US.vue`: Icons and collapsed
 
 ## API
 
 ### Props
 
-| Prop           | Type              | Default      | Description      |
-| -------------- | ----------------- | ------------ | ---------------- |
-| `items?`       | `MenuItem[]`      | `—`          | Menu items.      |
-| `modelValue?`  | `string`          | `—`          | Active key.      |
-| `orientation?` | `MenuOrientation` | `'vertical'` | Orientation.     |
-| `label?`       | `string`          | `—`          | Accessible name. |
+| Prop           | Type              | Default      | Description                   |
+| -------------- | ----------------- | ------------ | ----------------------------- |
+| `items?`       | `MenuItem[]`      | `—`          | Menu items.                   |
+| `modelValue?`  | `string`          | `—`          | Active key.                   |
+| `orientation?` | `MenuOrientation` | `'vertical'` | Orientation.                  |
+| `label?`       | `string`          | `—`          | Accessible name.              |
+| `collapsed?`   | `boolean`         | `false`      | Collapse into icon-only mode. |
 
 ### Events
 
@@ -106,11 +108,12 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
 
 菜单项。
 
-| Field       | Type      | Default | Description |
-| ----------- | --------- | ------- | ----------- |
-| `key`       | `string`  | `—`     | 唯一键。    |
-| `label`     | `string`  | `—`     | 可见文本。  |
-| `disabled?` | `boolean` | `false` | 是否禁用。  |
+| Field       | Type       | Default | Description                                                                        |
+| ----------- | ---------- | ------- | ---------------------------------------------------------------------------------- |
+| `key`       | `string`   | `—`     | 唯一键。                                                                           |
+| `label`     | `string`   | `—`     | 可见文本。                                                                         |
+| `icon?`     | `IconName` | `—`     | Icon name; collapsed mode renders the icon, or the first character as a text icon. |
+| `disabled?` | `boolean`  | `false` | 是否禁用。                                                                         |
 
 #### `MenuOrientation`
 

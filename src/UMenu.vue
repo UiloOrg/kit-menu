@@ -1,10 +1,17 @@
 <script lang="ts">
+import type { IconName } from '@uilo/kit-icon';
+
 /** 菜单项。 */
 export interface MenuItem {
   /** 唯一键。 */
   key: string;
   /** 可见文本。 */
   label: string;
+  /**
+   * 图标名；折叠时仅显示图标，无图标时回退为文本 icon（首字）。
+   * @en Icon name; collapsed mode renders the icon, or the first character as a text icon.
+   */
+  icon?: IconName;
   /**
    * 是否禁用。
    * @default false
@@ -28,6 +35,12 @@ export interface Props {
   orientation?: MenuOrientation;
   /** 可访问名称。 */
   label?: string;
+  /**
+   * 折叠为图标模式。
+   * @default false
+   * @en Collapse into icon-only mode.
+   */
+  collapsed?: boolean;
 }
 
 /** 菜单事件。 */
@@ -40,11 +53,14 @@ export interface Emits {
 </script>
 
 <script setup lang="ts">
+import { UIcon } from '@uilo/kit-icon';
+
 const props = withDefaults(defineProps<Props>(), {
   items: () => [],
   modelValue: '',
   orientation: 'vertical',
   label: '',
+  collapsed: false,
 });
 const emit = defineEmits<Emits>();
 
@@ -70,9 +86,15 @@ const select = (item: MenuItem): void => {
           :class="{ 'is-active': item.key === modelValue }"
           :disabled="item.disabled"
           :aria-current="item.key === modelValue ? 'true' : undefined"
+          :aria-label="collapsed ? item.label : undefined"
+          :title="collapsed ? item.label : undefined"
           @click="select(item)"
         >
-          {{ item.label }}
+          <UIcon v-if="item.icon" :name="item.icon" class="u-menu__icon" />
+          <span v-if="collapsed && !item.icon" class="u-menu__glyph" aria-hidden="true">
+            {{ item.label.slice(0, 1) }}
+          </span>
+          <span v-if="!collapsed" class="u-menu__label">{{ item.label }}</span>
         </button>
       </li>
     </ul>
@@ -110,6 +132,21 @@ const select = (item: MenuItem): void => {
 .u-menu__item:hover:where(:not(:disabled)) {
   background: var(--uilo-color-bg-accent);
   color: var(--uilo-color-text-primary);
+}
+
+.u-menu.is-collapsed .u-menu__item {
+  justify-content: center;
+}
+
+.u-menu__icon,
+.u-menu__glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.u-menu__glyph {
+  font-weight: var(--uilo-font-weight-medium);
 }
 
 .u-menu__item.is-active {

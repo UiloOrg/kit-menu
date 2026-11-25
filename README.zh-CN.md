@@ -81,17 +81,19 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
 - `HorizontalDemo.vue`：水平排列
 - `DisabledDemo.vue`：禁用项
 - `EventDemo.vue`：受控与选择事件
+- `IconDemo.vue`：图标与折叠
 
 ## API
 
 ### 属性
 
-| 属性           | 类型              | 默认值       | 说明         |
-| -------------- | ----------------- | ------------ | ------------ |
-| `items?`       | `MenuItem[]`      | `—`          | 菜单项。     |
-| `modelValue?`  | `string`          | `—`          | 当前选中项。 |
-| `orientation?` | `MenuOrientation` | `'vertical'` | 排列方向。   |
-| `label?`       | `string`          | `—`          | 可访问名称。 |
+| 属性           | 类型              | 默认值       | 说明             |
+| -------------- | ----------------- | ------------ | ---------------- |
+| `items?`       | `MenuItem[]`      | `—`          | 菜单项。         |
+| `modelValue?`  | `string`          | `—`          | 当前选中项。     |
+| `orientation?` | `MenuOrientation` | `'vertical'` | 排列方向。       |
+| `label?`       | `string`          | `—`          | 可访问名称。     |
+| `collapsed?`   | `boolean`         | `false`      | 折叠为图标模式。 |
 
 ### 事件
 
@@ -106,11 +108,12 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
 
 菜单项。
 
-| 字段        | 类型      | 默认值  | 说明       |
-| ----------- | --------- | ------- | ---------- |
-| `key`       | `string`  | `—`     | 唯一键。   |
-| `label`     | `string`  | `—`     | 可见文本。 |
-| `disabled?` | `boolean` | `false` | 是否禁用。 |
+| 字段        | 类型       | 默认值  | 说明                                                        |
+| ----------- | ---------- | ------- | ----------------------------------------------------------- |
+| `key`       | `string`   | `—`     | 唯一键。                                                    |
+| `label`     | `string`   | `—`     | 可见文本。                                                  |
+| `icon?`     | `IconName` | `—`     | 图标名；折叠时仅显示图标，无图标时回退为文本 icon（首字）。 |
+| `disabled?` | `boolean`  | `false` | 是否禁用。                                                  |
 
 #### `MenuOrientation`
 

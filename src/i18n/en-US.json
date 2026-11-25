@@ -10,5 +10,7 @@
   "examples.BasicDemo": "Basic usage",
   "examples.HorizontalDemo": "Horizontal orientation",
   "examples.DisabledDemo": "Disabled items",
-  "examples.EventDemo": "Controlled with select event"
+  "examples.EventDemo": "Controlled with select event",
+  "props.collapsed": "Collapse into icon-only mode.",
+  "examples.IconDemo": "Icons and collapsed"
 }
