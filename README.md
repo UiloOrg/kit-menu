@@ -1,22 +1,22 @@
-# UMenu 菜单
+# UMenu Menu
 
-简体中文 | [English](https://github.com/UiloOrg/kit-menu/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-menu/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-纵向导航菜单。
+Vertical navigation menu.
 
-- 分类：导航
-- 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-menu](https://github.com/UiloOrg/kit-menu)
+- Category：Navigation
+- Since：0.1.0
+- Repository：[UiloOrg/kit-menu](https://github.com/UiloOrg/kit-menu)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-menu
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -26,9 +26,9 @@ import { computed, ref } from 'vue';
 import { UMenu } from '@uilo/kit-menu';
 
 const items = [
-  { key: 'overview', label: '概览' },
-  { key: 'activity', label: '动态' },
-  { key: 'settings', label: '设置' },
+  { key: 'overview', label: 'Overview' },
+  { key: 'activity', label: 'Activity' },
+  { key: 'settings', label: 'Settings' },
 ];
 const active = ref('overview');
 const current = computed(() => items.find((item) => item.key === active.value)?.label ?? '');
@@ -36,12 +36,12 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
 
 <template>
   <UAppShell class="layout">
-    <UAppHeader class="layout__header">工作台</UAppHeader>
+    <UAppHeader class="layout__header">Workspace</UAppHeader>
     <UAppShell>
       <UAppAside class="layout__aside" width="160px">
-        <UMenu v-model="active" :items="items" label="主导航" />
+        <UMenu v-model="active" :items="items" label="Main navigation" />
       </UAppAside>
-      <UAppMain class="layout__main">当前页面：{{ current }}</UAppMain>
+      <UAppMain class="layout__main">Current page: {{ current }}</UAppMain>
     </UAppShell>
   </UAppShell>
 </template>
@@ -75,42 +75,42 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
 </style>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：基础用法
-- `HorizontalDemo.vue`：水平排列
-- `DisabledDemo.vue`：禁用项
-- `EventDemo.vue`：受控与选择事件
+- `BasicDemo.en-US.vue`: Basic usage
+- `HorizontalDemo.en-US.vue`: Horizontal orientation
+- `DisabledDemo.en-US.vue`: Disabled items
+- `EventDemo.en-US.vue`: Controlled with select event
 
 ## API
 
-### 属性
+### Props
 
-| 属性           | 类型              | 默认值       | 说明         |
-| -------------- | ----------------- | ------------ | ------------ |
-| `items?`       | `MenuItem[]`      | `—`          | 菜单项。     |
-| `modelValue?`  | `string`          | `—`          | 当前选中项。 |
-| `orientation?` | `MenuOrientation` | `'vertical'` | 排列方向。   |
-| `label?`       | `string`          | `—`          | 可访问名称。 |
+| Prop           | Type              | Default      | Description      |
+| -------------- | ----------------- | ------------ | ---------------- |
+| `items?`       | `MenuItem[]`      | `—`          | Menu items.      |
+| `modelValue?`  | `string`          | `—`          | Active key.      |
+| `orientation?` | `MenuOrientation` | `'vertical'` | Orientation.     |
+| `label?`       | `string`          | `—`          | Accessible name. |
 
-### 事件
+### Events
 
-| 事件                | 参数            | 说明               |
-| ------------------- | --------------- | ------------------ |
-| `update:modelValue` | `[key: string]` | 选中项变化。       |
-| `select`            | `[key: string]` | 选中项变化后触发。 |
+| Event               | Payload         | Description                           |
+| ------------------- | --------------- | ------------------------------------- |
+| `update:modelValue` | `[key: string]` | Emitted when the active item changes. |
+| `select`            | `[key: string]` | Emitted after selection changes.      |
 
-### 类型定义
+### Type definitions
 
 #### `MenuItem`
 
 菜单项。
 
-| 字段        | 类型      | 默认值  | 说明       |
-| ----------- | --------- | ------- | ---------- |
-| `key`       | `string`  | `—`     | 唯一键。   |
-| `label`     | `string`  | `—`     | 可见文本。 |
-| `disabled?` | `boolean` | `false` | 是否禁用。 |
+| Field       | Type      | Default | Description |
+| ----------- | --------- | ------- | ----------- |
+| `key`       | `string`  | `—`     | 唯一键。    |
+| `label`     | `string`  | `—`     | 可见文本。  |
+| `disabled?` | `boolean` | `false` | 是否禁用。  |
 
 #### `MenuOrientation`
 
