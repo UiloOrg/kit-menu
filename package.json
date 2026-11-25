@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-menu",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Uilo base-vue 菜单组件",
   "type": "module",
   "main": "./dist/index.js",
@@ -21,7 +21,9 @@
       "HorizontalDemo",
       "DisabledDemo",
       "EventDemo"
-    ]
+    ],
+    "name": "UMenu",
+    "since": "0.1.0"
   },
   "scripts": {
     "build": "vite build && vue-tsc --declaration --emitDeclarationOnly --outDir dist",
@@ -50,7 +52,7 @@
     "@uilo/cli-config": "^0.1.1",
     "@uilo/cli-docs": "^0.2.0",
     "@uilo/cli-rules": "^0.1.0",
-    "@uilo/kit-app-shell": "^0.1.1",
+    "@uilo/kit-app-shell": "^0.2.0",
     "@uilo/lint-config": "^0.1.1",
     "@uilo/test-utils": "^0.1.0",
     "@vitejs/plugin-vue": "^5.2.1",
