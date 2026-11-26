@@ -1,6 +1,4 @@
 <script lang="ts">
-import type { IconName } from '@uilo/kit-icon';
-
 /** 菜单项。 */
 export interface MenuItem {
   /** 唯一键。 */
@@ -55,6 +53,8 @@ export interface Emits {
 <script setup lang="ts">
 import { UIcon } from '@uilo/kit-icon';
 
+import type { IconName } from '@uilo/kit-icon';
+
 const props = withDefaults(defineProps<Props>(), {
   items: () => [],
   modelValue: '',
@@ -74,7 +74,7 @@ const select = (item: MenuItem): void => {
 <template>
   <nav
     class="u-menu"
-    :class="`u-menu--${orientation}`"
+    :class="[`u-menu--${orientation}`, { 'is-collapsed': collapsed }]"
     v-bind="label ? { 'aria-label': label } : {}"
   >
     <ul class="u-menu__list" role="menu">
@@ -118,6 +118,7 @@ const select = (item: MenuItem): void => {
 .u-menu__item {
   display: flex;
   width: 100%;
+  gap: var(--uilo-space-2);
   align-items: center;
   padding: var(--uilo-space-2) var(--uilo-space-3);
   border: 0;
@@ -127,6 +128,7 @@ const select = (item: MenuItem): void => {
   cursor: pointer;
   font-size: var(--uilo-font-size-13);
   text-align: left;
+  transition: padding-inline var(--uilo-duration-fast) var(--uilo-ease-out);
 }
 
 .u-menu__item:hover:where(:not(:disabled)) {
@@ -135,7 +137,8 @@ const select = (item: MenuItem): void => {
 }
 
 .u-menu.is-collapsed .u-menu__item {
-  justify-content: center;
+  /* 保持左对齐，只收窄水平内边距：图标随容器宽度平滑收拢，不会先跳到容器中心 */
+  padding-inline: var(--uilo-space-2);
 }
 
 .u-menu__icon,

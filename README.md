@@ -81,7 +81,7 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
 - `HorizontalDemo.en-US.vue`: Horizontal orientation
 - `DisabledDemo.en-US.vue`: Disabled items
 - `EventDemo.en-US.vue`: Controlled with select event
-- `IconDemo.en-US.vue`: Icons and collapsed
+- `CollapsedDemo.en-US.vue`: Collapsed icon-only mode
 
 ## API
 

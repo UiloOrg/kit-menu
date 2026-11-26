@@ -17,6 +17,7 @@ describe('UMenu', () => {
   it('渲染配置的图标，折叠时只显示图标并保留可访问名称', () => {
     const items = [{ key: 'home', label: '首页', icon: 'chevron-right' as const }];
     const wrapper = mount(UMenu, { props: { items, collapsed: true } });
+    expect(wrapper.find('.u-menu').classes()).toContain('is-collapsed');
     expect(wrapper.find('.u-menu__icon').exists()).toBe(true);
     expect(wrapper.text()).not.toContain('首页');
     expect(wrapper.find('button').attributes('aria-label')).toBe('首页');

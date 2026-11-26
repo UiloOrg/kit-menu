@@ -4,5 +4,5 @@
   "examples.HorizontalDemo": "水平排列",
   "examples.DisabledDemo": "禁用项",
   "examples.EventDemo": "受控与选择事件",
-  "examples.IconDemo": "图标与折叠"
+  "examples.CollapsedDemo": "折叠为图标模式"
 }

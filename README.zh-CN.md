@@ -81,7 +81,7 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
 - `HorizontalDemo.vue`：水平排列
 - `DisabledDemo.vue`：禁用项
 - `EventDemo.vue`：受控与选择事件
-- `IconDemo.vue`：图标与折叠
+- `CollapsedDemo.vue`：折叠为图标模式
 
 ## API
 

@@ -21,7 +21,7 @@
       "HorizontalDemo",
       "DisabledDemo",
       "EventDemo",
-      "IconDemo"
+      "CollapsedDemo"
     ],
     "name": "UMenu",
     "since": "0.1.0"
