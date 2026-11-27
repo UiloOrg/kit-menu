@@ -1,9 +1,18 @@
 <script lang="ts">
-/** 菜单项。 */
+/**
+ * 菜单项。
+ * @en Menu item.
+ */
 export interface MenuItem {
-  /** 唯一键。 */
+  /**
+   * 唯一键。
+   * @en Unique key.
+   */
   key: string;
-  /** 可见文本。 */
+  /**
+   * 可见文本。
+   * @en Visible text.
+   */
   label: string;
   /**
    * 图标名；折叠时仅显示图标，无图标时回退为文本 icon（首字）。
@@ -12,17 +21,24 @@ export interface MenuItem {
   icon?: IconName;
   /**
    * 是否禁用。
+   * @en Whether disabled.
    * @default false
    */
   disabled?: boolean;
 }
 
-/** 菜单方向。 */
+/**
+ * 菜单方向。
+ * @en Menu direction.
+ */
 export type MenuOrientation = 'vertical' | 'horizontal';
 
 /** 菜单属性。 */
 export interface Props {
-  /** 菜单项。 */
+  /**
+   * 菜单项。
+   * @en Menu item.
+   */
   items?: MenuItem[];
   /** 当前选中项。 */
   modelValue?: string;

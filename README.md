@@ -9,6 +9,7 @@ Vertical navigation menu.
 - Category：Navigation
 - Since：0.1.0
 - Repository：[UiloOrg/kit-menu](https://github.com/UiloOrg/kit-menu)
+- Documentation：[uilo.dev/components/menu](https://uilo.dev/components/menu)
 
 ## Install
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-menu
 ```
 
 ## Usage
+
+```ts
+import { UMenu } from '@uilo/kit-menu';
+```
+
+## Examples
+
+### Basic usage
 
 ```vue
 <script setup lang="ts">
@@ -75,13 +84,235 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
 </style>
 ```
 
-## Examples
+### Horizontal orientation
 
-- `BasicDemo.en-US.vue`: Basic usage
-- `HorizontalDemo.en-US.vue`: Horizontal orientation
-- `DisabledDemo.en-US.vue`: Disabled items
-- `EventDemo.en-US.vue`: Controlled with select event
-- `CollapsedDemo.en-US.vue`: Collapsed icon-only mode
+```vue
+<script setup lang="ts">
+import { UAppHeader, UAppMain, UAppShell } from '@uilo/kit-app-shell';
+import { computed, ref } from 'vue';
+
+import { UMenu } from '@uilo/kit-menu';
+
+const items = [
+  { key: 'overview', label: 'Overview' },
+  { key: 'activity', label: 'Activity' },
+  { key: 'settings', label: 'Settings' },
+];
+const active = ref('overview');
+const current = computed(() => items.find((item) => item.key === active.value)?.label ?? '');
+</script>
+
+<template>
+  <UAppShell class="layout">
+    <UAppHeader class="layout__header">
+      <UMenu v-model="active" :items="items" orientation="horizontal" label="View switch" />
+    </UAppHeader>
+    <UAppMain class="layout__main">Current view: {{ current }}</UAppMain>
+  </UAppShell>
+</template>
+
+<style scoped>
+.layout {
+  height: 220px;
+  overflow: hidden;
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-lg);
+}
+
+.layout__header {
+  display: flex;
+  align-items: center;
+  background: var(--uilo-color-bg-subtle);
+  border-bottom: 1px solid var(--uilo-color-border-default);
+}
+
+.layout__main {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-surface);
+}
+</style>
+```
+
+### Disabled items
+
+```vue
+<script setup lang="ts">
+import { UAppAside, UAppHeader, UAppMain, UAppShell } from '@uilo/kit-app-shell';
+import { computed, ref } from 'vue';
+
+import { UMenu } from '@uilo/kit-menu';
+
+const items = [
+  { key: 'profile', label: 'Profile' },
+  { key: 'security', label: 'Security' },
+  { key: 'billing', label: 'Billing', disabled: true },
+  { key: 'team', label: 'Team', disabled: true },
+];
+const active = ref('profile');
+const current = computed(() => items.find((item) => item.key === active.value)?.label ?? '');
+</script>
+
+<template>
+  <UAppShell class="layout">
+    <UAppHeader class="layout__header">Account settings</UAppHeader>
+    <UAppShell>
+      <UAppAside class="layout__aside" width="180px">
+        <UMenu v-model="active" :items="items" label="Account navigation" />
+      </UAppAside>
+      <UAppMain class="layout__main"
+        >Current page: {{ current }} (Billing and Team are unavailable)</UAppMain
+      >
+    </UAppShell>
+  </UAppShell>
+</template>
+
+<style scoped>
+.layout {
+  height: 220px;
+  overflow: hidden;
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-lg);
+}
+
+.layout__header {
+  display: flex;
+  align-items: center;
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+  border-bottom: 1px solid var(--uilo-color-border-default);
+}
+
+.layout__aside {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+  border-right: 1px solid var(--uilo-color-border-default);
+}
+
+.layout__main {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-surface);
+}
+</style>
+```
+
+### Controlled with select event
+
+```vue
+<script setup lang="ts">
+import { UAppAside, UAppHeader, UAppMain, UAppShell } from '@uilo/kit-app-shell';
+import { ref } from 'vue';
+
+import { UMenu } from '@uilo/kit-menu';
+
+const items = [
+  { key: 'home', label: 'Home' },
+  { key: 'apps', label: 'Apps' },
+  { key: 'settings', label: 'Settings' },
+];
+const active = ref('home');
+const lastSelected = ref('Home');
+
+const onSelect = (key: string): void => {
+  lastSelected.value = items.find((item) => item.key === key)?.label ?? key;
+};
+</script>
+
+<template>
+  <UAppShell class="layout">
+    <UAppHeader class="layout__header">Main navigation</UAppHeader>
+    <UAppShell>
+      <UAppAside class="layout__aside" width="160px">
+        <UMenu v-model="active" :items="items" label="Main navigation" @select="onSelect" />
+      </UAppAside>
+      <UAppMain class="layout__main">Last selected: {{ lastSelected }}</UAppMain>
+    </UAppShell>
+  </UAppShell>
+</template>
+
+<style scoped>
+.layout {
+  height: 220px;
+  overflow: hidden;
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-lg);
+}
+
+.layout__header {
+  display: flex;
+  align-items: center;
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+  border-bottom: 1px solid var(--uilo-color-border-default);
+}
+
+.layout__aside {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+  border-right: 1px solid var(--uilo-color-border-default);
+}
+
+.layout__main {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-surface);
+}
+</style>
+```
+
+### Collapsed icon-only mode
+
+```vue
+<script setup lang="ts">
+import { UAppAside, UAppMain, UAppShell } from '@uilo/kit-app-shell';
+import { computed, ref } from 'vue';
+
+import { UMenu, type MenuItem } from '@uilo/kit-menu';
+
+const items: MenuItem[] = [
+  { key: 'home', label: 'Home', icon: 'home' },
+  { key: 'files', label: 'Files', icon: 'folder' },
+  { key: 'settings', label: 'Settings', icon: 'settings' },
+];
+const active = ref('home');
+const collapsed = ref(false);
+const current = computed(() => items.find((item) => item.key === active.value)?.label ?? '');
+</script>
+
+<template>
+  <UAppShell class="menu-collapsed">
+    <UAppAside
+      v-model:collapsed="collapsed"
+      class="menu-collapsed__aside"
+      width="160px"
+      collapsible
+      toggle-placement="header"
+      label="Menu layout aside"
+      toggle-label="Collapse menu"
+    >
+      <UMenu v-model="active" :items="items" :collapsed="collapsed" label="Main navigation" />
+    </UAppAside>
+    <UAppMain class="menu-collapsed__main">Current page: {{ current }}</UAppMain>
+  </UAppShell>
+</template>
+
+<style scoped>
+.menu-collapsed {
+  height: 200px;
+  overflow: hidden;
+  border: 1px solid var(--uilo-color-border-subtle);
+  border-radius: var(--uilo-radius-lg);
+}
+
+.menu-collapsed__aside {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+}
+
+.menu-collapsed__main {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-surface);
+}
+</style>
+```
 
 ## API
 
@@ -106,18 +337,18 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
 
 #### `MenuItem`
 
-菜单项。
+Menu item.
 
 | Field       | Type       | Default | Description                                                                        |
 | ----------- | ---------- | ------- | ---------------------------------------------------------------------------------- |
-| `key`       | `string`   | `—`     | 唯一键。                                                                           |
-| `label`     | `string`   | `—`     | 可见文本。                                                                         |
+| `key`       | `string`   | `—`     | Unique key.                                                                        |
+| `label`     | `string`   | `—`     | Visible text.                                                                      |
 | `icon?`     | `IconName` | `—`     | Icon name; collapsed mode renders the icon, or the first character as a text icon. |
-| `disabled?` | `boolean`  | `false` | 是否禁用。                                                                         |
+| `disabled?` | `boolean`  | `false` | Whether disabled.                                                                  |
 
 #### `MenuOrientation`
 
-菜单方向。
+Menu direction.
 
 ```ts
 'vertical' | 'horizontal';

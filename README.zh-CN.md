@@ -9,6 +9,7 @@
 - 分类：导航
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-menu](https://github.com/UiloOrg/kit-menu)
+- 文档：[uilo.dev/zh-CN/components/menu](https://uilo.dev/zh-CN/components/menu)
 
 ## 安装
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-menu
 ```
 
 ## 使用
+
+```ts
+import { UMenu } from '@uilo/kit-menu';
+```
+
+## 示例
+
+### 基础用法
 
 ```vue
 <script setup lang="ts">
@@ -75,13 +84,233 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
 </style>
 ```
 
-## 示例
+### 水平排列
 
-- `BasicDemo.vue`：基础用法
-- `HorizontalDemo.vue`：水平排列
-- `DisabledDemo.vue`：禁用项
-- `EventDemo.vue`：受控与选择事件
-- `CollapsedDemo.vue`：折叠为图标模式
+```vue
+<script setup lang="ts">
+import { UAppHeader, UAppMain, UAppShell } from '@uilo/kit-app-shell';
+import { computed, ref } from 'vue';
+
+import { UMenu } from '@uilo/kit-menu';
+
+const items = [
+  { key: 'overview', label: '概览' },
+  { key: 'activity', label: '动态' },
+  { key: 'settings', label: '设置' },
+];
+const active = ref('overview');
+const current = computed(() => items.find((item) => item.key === active.value)?.label ?? '');
+</script>
+
+<template>
+  <UAppShell class="layout">
+    <UAppHeader class="layout__header">
+      <UMenu v-model="active" :items="items" orientation="horizontal" label="视图切换" />
+    </UAppHeader>
+    <UAppMain class="layout__main">当前视图：{{ current }}</UAppMain>
+  </UAppShell>
+</template>
+
+<style scoped>
+.layout {
+  height: 220px;
+  overflow: hidden;
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-lg);
+}
+
+.layout__header {
+  display: flex;
+  align-items: center;
+  background: var(--uilo-color-bg-subtle);
+  border-bottom: 1px solid var(--uilo-color-border-default);
+}
+
+.layout__main {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-surface);
+}
+</style>
+```
+
+### 禁用项
+
+```vue
+<script setup lang="ts">
+import { UAppAside, UAppHeader, UAppMain, UAppShell } from '@uilo/kit-app-shell';
+import { computed, ref } from 'vue';
+
+import { UMenu } from '@uilo/kit-menu';
+
+const items = [
+  { key: 'profile', label: '个人资料' },
+  { key: 'security', label: '安全设置' },
+  { key: 'billing', label: '账单', disabled: true },
+  { key: 'team', label: '团队', disabled: true },
+];
+const active = ref('profile');
+const current = computed(() => items.find((item) => item.key === active.value)?.label ?? '');
+</script>
+
+<template>
+  <UAppShell class="layout">
+    <UAppHeader class="layout__header">账户设置</UAppHeader>
+    <UAppShell>
+      <UAppAside class="layout__aside" width="180px">
+        <UMenu v-model="active" :items="items" label="账户导航" />
+      </UAppAside>
+      <UAppMain class="layout__main">当前页面：{{ current }}（账单与团队暂不可用）</UAppMain>
+    </UAppShell>
+  </UAppShell>
+</template>
+
+<style scoped>
+.layout {
+  height: 220px;
+  overflow: hidden;
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-lg);
+}
+
+.layout__header {
+  display: flex;
+  align-items: center;
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+  border-bottom: 1px solid var(--uilo-color-border-default);
+}
+
+.layout__aside {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+  border-right: 1px solid var(--uilo-color-border-default);
+}
+
+.layout__main {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-surface);
+}
+</style>
+```
+
+### 受控与选择事件
+
+```vue
+<script setup lang="ts">
+import { UAppAside, UAppHeader, UAppMain, UAppShell } from '@uilo/kit-app-shell';
+import { ref } from 'vue';
+
+import { UMenu } from '@uilo/kit-menu';
+
+const items = [
+  { key: 'home', label: '首页' },
+  { key: 'apps', label: '应用' },
+  { key: 'settings', label: '设置' },
+];
+const active = ref('home');
+const lastSelected = ref('首页');
+
+const onSelect = (key: string): void => {
+  lastSelected.value = items.find((item) => item.key === key)?.label ?? key;
+};
+</script>
+
+<template>
+  <UAppShell class="layout">
+    <UAppHeader class="layout__header">主导航</UAppHeader>
+    <UAppShell>
+      <UAppAside class="layout__aside" width="160px">
+        <UMenu v-model="active" :items="items" label="主导航" @select="onSelect" />
+      </UAppAside>
+      <UAppMain class="layout__main">最近选择：{{ lastSelected }}</UAppMain>
+    </UAppShell>
+  </UAppShell>
+</template>
+
+<style scoped>
+.layout {
+  height: 220px;
+  overflow: hidden;
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-lg);
+}
+
+.layout__header {
+  display: flex;
+  align-items: center;
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+  border-bottom: 1px solid var(--uilo-color-border-default);
+}
+
+.layout__aside {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+  border-right: 1px solid var(--uilo-color-border-default);
+}
+
+.layout__main {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-surface);
+}
+</style>
+```
+
+### 折叠为图标模式
+
+```vue
+<script setup lang="ts">
+import { UAppAside, UAppMain, UAppShell } from '@uilo/kit-app-shell';
+import { computed, ref } from 'vue';
+
+import { UMenu, type MenuItem } from '@uilo/kit-menu';
+
+const items: MenuItem[] = [
+  { key: 'home', label: '首页', icon: 'home' },
+  { key: 'files', label: '文件', icon: 'folder' },
+  { key: 'settings', label: '设置', icon: 'settings' },
+];
+const active = ref('home');
+const collapsed = ref(false);
+const current = computed(() => items.find((item) => item.key === active.value)?.label ?? '');
+</script>
+
+<template>
+  <UAppShell class="menu-collapsed">
+    <UAppAside
+      v-model:collapsed="collapsed"
+      class="menu-collapsed__aside"
+      width="160px"
+      collapsible
+      toggle-placement="header"
+      label="菜单布局侧栏"
+      toggle-label="折叠菜单"
+    >
+      <UMenu v-model="active" :items="items" :collapsed="collapsed" label="主导航" />
+    </UAppAside>
+    <UAppMain class="menu-collapsed__main">当前页面：{{ current }}</UAppMain>
+  </UAppShell>
+</template>
+
+<style scoped>
+.menu-collapsed {
+  height: 200px;
+  overflow: hidden;
+  border: 1px solid var(--uilo-color-border-subtle);
+  border-radius: var(--uilo-radius-lg);
+}
+
+.menu-collapsed__aside {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-subtle);
+}
+
+.menu-collapsed__main {
+  color: var(--uilo-color-text-secondary);
+  background: var(--uilo-color-bg-surface);
+}
+</style>
+```
 
 ## API
 
