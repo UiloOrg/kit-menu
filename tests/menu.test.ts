@@ -1,5 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
+import { nextTick } from 'vue';
 
 import { UMenu } from '../src';
 
@@ -30,11 +31,60 @@ describe('UMenu', () => {
     expect(wrapper.find('.u-menu__glyph').text()).toBe('应');
   });
 
-  it('点击可选项目回传 key', async () => {
-    const wrapper = mount(UMenu, { props: { items, modelValue: 'a' } });
+  it('点击可用项回传 key，禁用项不响应', async () => {
+    const wrapper = mount(UMenu, { props: { items } });
     const buttons = wrapper.findAll('button');
+    await buttons[0]!.trigger('click');
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['a']);
+    expect(wrapper.emitted('select')?.[0]).toEqual(['a']);
     await buttons[1]!.trigger('click');
-    expect(wrapper.emitted('update:modelValue')).toBeUndefined();
-    await wrapper.setProps({ modelValue: 'b' });
+    expect(wrapper.emitted('update:modelValue')).toHaveLength(1);
+  });
+
+  it('方向键跳过禁用项并支持 Home/End', async () => {
+    const wrapper = mount(UMenu, {
+      props: {
+        items: [
+          { key: 'a', label: 'A' },
+          { key: 'b', label: 'B', disabled: true },
+          { key: 'c', label: 'C' },
+        ],
+      },
+      attachTo: document.body,
+    });
+    await nextTick();
+    const buttons = wrapper.findAll('button');
+    const list = wrapper.find('.u-menu__list');
+    buttons[0]!.element.focus();
+    await list.trigger('keydown', { key: 'ArrowDown' });
+    expect(document.activeElement?.textContent?.trim()).toBe('C');
+    await list.trigger('keydown', { key: 'ArrowDown' });
+    expect(document.activeElement?.textContent?.trim()).toBe('A');
+    await list.trigger('keydown', { key: 'End' });
+    expect(document.activeElement?.textContent?.trim()).toBe('C');
+    await list.trigger('keydown', { key: 'Home' });
+    expect(document.activeElement?.textContent?.trim()).toBe('A');
+    wrapper.unmount();
+  });
+
+  it('水平菜单使用左右方向键并声明方向', async () => {
+    const wrapper = mount(UMenu, {
+      props: {
+        items: [
+          { key: 'a', label: 'A' },
+          { key: 'b', label: 'B', disabled: true },
+          { key: 'c', label: 'C' },
+        ],
+        orientation: 'horizontal',
+      },
+      attachTo: document.body,
+    });
+    await nextTick();
+    expect(wrapper.find('.u-menu__list').attributes('aria-orientation')).toBe('horizontal');
+    const buttons = wrapper.findAll('button');
+    buttons[0]!.element.focus();
+    await wrapper.find('.u-menu__list').trigger('keydown', { key: 'ArrowRight' });
+    expect(document.activeElement?.textContent?.trim()).toBe('C');
+    wrapper.unmount();
   });
 });

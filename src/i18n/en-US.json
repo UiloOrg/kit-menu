@@ -1,6 +1,6 @@
 {
   "meta.title": "Menu",
-  "meta.description": "Vertical navigation menu.",
+  "meta.description": "Navigation menu with vertical/horizontal orientation, collapsed icon mode, disabled items and keyboard navigation.",
   "props.items": "Menu items.",
   "props.modelValue": "Active key.",
   "props.orientation": "Orientation.",

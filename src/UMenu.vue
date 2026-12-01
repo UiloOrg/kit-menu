@@ -68,6 +68,7 @@ export interface Emits {
 
 <script setup lang="ts">
 import { UIcon } from '@uilo/kit-icon';
+import { ref } from 'vue';
 
 import type { IconName } from '@uilo/kit-icon';
 
@@ -80,10 +81,44 @@ const props = withDefaults(defineProps<Props>(), {
 });
 const emit = defineEmits<Emits>();
 
+const itemEls = ref<HTMLButtonElement[]>([]);
+
 const select = (item: MenuItem): void => {
   if (item.disabled || item.key === props.modelValue) return;
   emit('update:modelValue', item.key);
   emit('select', item.key);
+};
+
+const enabledItems = (): HTMLButtonElement[] => itemEls.value.filter((item) => !item.disabled);
+
+const focusEdge = (key: string, items: HTMLButtonElement[]): boolean => {
+  if (key === 'Home') items[0]?.focus();
+  else if (key === 'End') items.at(-1)?.focus();
+  else return false;
+  return true;
+};
+
+const isForwardKey = (key: string): boolean =>
+  key === 'ArrowDown' || (props.orientation === 'horizontal' && key === 'ArrowRight');
+
+const isBackwardKey = (key: string): boolean =>
+  key === 'ArrowUp' || (props.orientation === 'horizontal' && key === 'ArrowLeft');
+
+const focusByKey = (event: KeyboardEvent, items: HTMLButtonElement[]): boolean => {
+  if (focusEdge(event.key, items)) return true;
+  const forward = isForwardKey(event.key);
+  const backward = isBackwardKey(event.key);
+  if (!forward && !backward) return false;
+  const current = items.indexOf(document.activeElement as HTMLButtonElement);
+  const base = current >= 0 ? current : forward ? -1 : items.length;
+  const delta = forward ? 1 : -1;
+  items[(base + delta + items.length) % items.length]?.focus();
+  return true;
+};
+
+const onKeydown = (event: KeyboardEvent): void => {
+  const items = enabledItems();
+  if (items.length > 0 && focusByKey(event, items)) event.preventDefault();
 };
 </script>
 
@@ -93,9 +128,10 @@ const select = (item: MenuItem): void => {
     :class="[`u-menu--${orientation}`, { 'is-collapsed': collapsed }]"
     v-bind="label ? { 'aria-label': label } : {}"
   >
-    <ul class="u-menu__list" role="menu">
+    <ul class="u-menu__list" role="menu" :aria-orientation="orientation" @keydown="onKeydown">
       <li v-for="item in items" :key="item.key" role="none">
         <button
+          ref="itemEls"
           type="button"
           role="menuitem"
           class="u-menu__item"
