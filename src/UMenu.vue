@@ -67,12 +67,13 @@ export interface Emits {
 </script>
 
 <script setup lang="ts">
+import { useComponentProps } from '@uilo/kit-config';
 import { UIcon } from '@uilo/kit-icon';
 import { ref } from 'vue';
 
 import type { IconName } from '@uilo/kit-icon';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   items: () => [],
   modelValue: '',
   orientation: 'vertical',
@@ -80,7 +81,7 @@ const props = withDefaults(defineProps<Props>(), {
   collapsed: false,
 });
 const emit = defineEmits<Emits>();
-
+const props = useComponentProps('UMenu', rawProps);
 const itemEls = ref<HTMLButtonElement[]>([]);
 
 const select = (item: MenuItem): void => {

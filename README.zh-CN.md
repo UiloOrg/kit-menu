@@ -318,10 +318,10 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
 
 | 属性           | 类型              | 默认值       | 说明             |
 | -------------- | ----------------- | ------------ | ---------------- |
-| `items?`       | `MenuItem[]`      | `—`          | 菜单项。         |
-| `modelValue?`  | `string`          | `—`          | 当前选中项。     |
+| `items?`       | `MenuItem[]`      | `[]`         | 菜单项。         |
+| `modelValue?`  | `string`          | `''`         | 当前选中项。     |
 | `orientation?` | `MenuOrientation` | `'vertical'` | 排列方向。       |
-| `label?`       | `string`          | `—`          | 可访问名称。     |
+| `label?`       | `string`          | `''`         | 可访问名称。     |
 | `collapsed?`   | `boolean`         | `false`      | 折叠为图标模式。 |
 
 ### 事件

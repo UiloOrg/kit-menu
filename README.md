@@ -320,10 +320,10 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
 
 | Prop           | Type              | Default      | Description                   |
 | -------------- | ----------------- | ------------ | ----------------------------- |
-| `items?`       | `MenuItem[]`      | `—`          | Menu items.                   |
-| `modelValue?`  | `string`          | `—`          | Active key.                   |
+| `items?`       | `MenuItem[]`      | `[]`         | Menu items.                   |
+| `modelValue?`  | `string`          | `''`         | Active key.                   |
 | `orientation?` | `MenuOrientation` | `'vertical'` | Orientation.                  |
-| `label?`       | `string`          | `—`          | Accessible name.              |
+| `label?`       | `string`          | `''`         | Accessible name.              |
 | `collapsed?`   | `boolean`         | `false`      | Collapse into icon-only mode. |
 
 ### Events
