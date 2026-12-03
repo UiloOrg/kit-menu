@@ -171,6 +171,7 @@ const onKeydown = (event: KeyboardEvent): void => {
 .u-menu__item {
   display: flex;
   width: 100%;
+  min-height: var(--uilo-control-height-touch-min);
   gap: var(--uilo-space-2);
   align-items: center;
   padding: var(--uilo-space-2) var(--uilo-space-3);
