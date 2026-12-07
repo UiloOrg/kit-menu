@@ -31,9 +31,9 @@ const onSelect = (key: string): void => {
 
 <style scoped>
 .layout {
-  height: 220px;
+  height: var(--uilo-size-220);
   overflow: hidden;
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-lg);
 }
 
@@ -42,13 +42,13 @@ const onSelect = (key: string): void => {
   align-items: center;
   color: var(--uilo-color-text-secondary);
   background: var(--uilo-color-bg-subtle);
-  border-bottom: 1px solid var(--uilo-color-border-default);
+  border-bottom: var(--uilo-size-1) solid var(--uilo-color-border-default);
 }
 
 .layout__aside {
   color: var(--uilo-color-text-secondary);
   background: var(--uilo-color-bg-subtle);
-  border-right: 1px solid var(--uilo-color-border-default);
+  border-right: var(--uilo-size-1) solid var(--uilo-color-border-default);
 }
 
 .layout__main {

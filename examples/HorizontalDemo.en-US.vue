@@ -24,9 +24,9 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
 
 <style scoped>
 .layout {
-  height: 220px;
+  height: var(--uilo-size-220);
   overflow: hidden;
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-lg);
 }
 
@@ -34,7 +34,7 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
   display: flex;
   align-items: center;
   background: var(--uilo-color-bg-subtle);
-  border-bottom: 1px solid var(--uilo-color-border-default);
+  border-bottom: var(--uilo-size-1) solid var(--uilo-color-border-default);
 }
 
 .layout__main {

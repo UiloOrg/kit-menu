@@ -33,9 +33,9 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
 
 <style scoped>
 .menu-collapsed {
-  height: 200px;
+  height: calc(200 * var(--uilo-unit));
   overflow: hidden;
-  border: 1px solid var(--uilo-color-border-subtle);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-lg);
 }
 
