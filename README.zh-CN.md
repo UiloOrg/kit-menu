@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UMenu 菜单
 
 [English](https://github.com/UiloOrg/kit-menu/blob/main/README.md) | 简体中文
@@ -57,9 +64,9 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
 
 <style scoped>
 .layout {
-  height: 220px;
+  height: var(--uilo-size-220);
   overflow: hidden;
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-lg);
 }
 
@@ -68,13 +75,13 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
   align-items: center;
   color: var(--uilo-color-text-secondary);
   background: var(--uilo-color-bg-subtle);
-  border-bottom: 1px solid var(--uilo-color-border-default);
+  border-bottom: var(--uilo-size-1) solid var(--uilo-color-border-default);
 }
 
 .layout__aside {
   color: var(--uilo-color-text-secondary);
   background: var(--uilo-color-bg-subtle);
-  border-right: 1px solid var(--uilo-color-border-default);
+  border-right: var(--uilo-size-1) solid var(--uilo-color-border-default);
 }
 
 .layout__main {
@@ -113,9 +120,9 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
 
 <style scoped>
 .layout {
-  height: 220px;
+  height: var(--uilo-size-220);
   overflow: hidden;
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-lg);
 }
 
@@ -123,7 +130,7 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
   display: flex;
   align-items: center;
   background: var(--uilo-color-bg-subtle);
-  border-bottom: 1px solid var(--uilo-color-border-default);
+  border-bottom: var(--uilo-size-1) solid var(--uilo-color-border-default);
 }
 
 .layout__main {
@@ -166,9 +173,9 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
 
 <style scoped>
 .layout {
-  height: 220px;
+  height: var(--uilo-size-220);
   overflow: hidden;
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-lg);
 }
 
@@ -177,13 +184,13 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
   align-items: center;
   color: var(--uilo-color-text-secondary);
   background: var(--uilo-color-bg-subtle);
-  border-bottom: 1px solid var(--uilo-color-border-default);
+  border-bottom: var(--uilo-size-1) solid var(--uilo-color-border-default);
 }
 
 .layout__aside {
   color: var(--uilo-color-text-secondary);
   background: var(--uilo-color-bg-subtle);
-  border-right: 1px solid var(--uilo-color-border-default);
+  border-right: var(--uilo-size-1) solid var(--uilo-color-border-default);
 }
 
 .layout__main {
@@ -229,9 +236,9 @@ const onSelect = (key: string): void => {
 
 <style scoped>
 .layout {
-  height: 220px;
+  height: var(--uilo-size-220);
   overflow: hidden;
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-lg);
 }
 
@@ -240,13 +247,13 @@ const onSelect = (key: string): void => {
   align-items: center;
   color: var(--uilo-color-text-secondary);
   background: var(--uilo-color-bg-subtle);
-  border-bottom: 1px solid var(--uilo-color-border-default);
+  border-bottom: var(--uilo-size-1) solid var(--uilo-color-border-default);
 }
 
 .layout__aside {
   color: var(--uilo-color-text-secondary);
   background: var(--uilo-color-bg-subtle);
-  border-right: 1px solid var(--uilo-color-border-default);
+  border-right: var(--uilo-size-1) solid var(--uilo-color-border-default);
 }
 
 .layout__main {
@@ -294,9 +301,9 @@ const current = computed(() => items.find((item) => item.key === active.value)?.
 
 <style scoped>
 .menu-collapsed {
-  height: 200px;
+  height: calc(200 * var(--uilo-unit));
   overflow: hidden;
-  border: 1px solid var(--uilo-color-border-subtle);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-lg);
 }
 

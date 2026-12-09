@@ -164,8 +164,24 @@ const onKeydown = (event: KeyboardEvent): void => {
   list-style: none;
 }
 
+.u-menu--horizontal {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.u-menu--horizontal::-webkit-scrollbar {
+  display: none;
+}
+
 .u-menu--horizontal .u-menu__list {
-  flex-direction: row;
+  flex-flow: row nowrap;
+}
+
+.u-menu--horizontal .u-menu__item {
+  flex: 0 0 auto;
+  width: auto;
+  white-space: nowrap;
 }
 
 .u-menu__item {
@@ -185,9 +201,11 @@ const onKeydown = (event: KeyboardEvent): void => {
   transition: padding-inline var(--uilo-duration-fast) var(--uilo-ease-out);
 }
 
-.u-menu__item:hover:where(:not(:disabled)) {
-  background: var(--uilo-color-bg-accent);
-  color: var(--uilo-color-text-primary);
+@media (hover: hover) and (pointer: fine) {
+  .u-menu__item:hover:where(:not(:disabled)) {
+    background: var(--uilo-color-bg-accent);
+    color: var(--uilo-color-text-primary);
+  }
 }
 
 .u-menu.is-collapsed .u-menu__item {
@@ -214,10 +232,5 @@ const onKeydown = (event: KeyboardEvent): void => {
 .u-menu__item:disabled {
   color: var(--uilo-color-text-disabled);
   cursor: not-allowed;
-}
-
-.u-menu__item:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
 }
 </style>
