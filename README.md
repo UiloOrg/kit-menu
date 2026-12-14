@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-menu/blob/main/README.zh
 
 Navigation menu with vertical/horizontal orientation, collapsed icon mode, disabled items and keyboard navigation.
 
-- Category：Navigation
-- Since：0.1.0
-- Repository：[UiloOrg/kit-menu](https://github.com/UiloOrg/kit-menu)
-- Documentation：[uilo.dev/components/menu](https://uilo.dev/components/menu)
+- Category: Navigation
+- Since: 0.1.0
+- Repository: [UiloOrg/kit-menu](https://github.com/UiloOrg/kit-menu)
+- Documentation: [uiloorg.github.io/kit/components/menu](https://uiloorg.github.io/kit/components/menu)
 
 ## Install
 
