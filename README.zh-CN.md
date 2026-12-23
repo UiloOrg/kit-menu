@@ -9,8 +9,6 @@
 
 [English](https://github.com/UiloOrg/kit-menu/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
-
 导航菜单，支持纵向/水平排列、折叠图标模式、禁用项与键盘导航。
 
 - 分类：导航
