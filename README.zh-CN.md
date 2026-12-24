@@ -12,7 +12,6 @@
 导航菜单，支持纵向/水平排列、折叠图标模式、禁用项与键盘导航。
 
 - 分类：导航
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-menu](https://github.com/UiloOrg/kit-menu)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/menu](https://uiloorg.github.io/kit/zh-CN/components/menu)
 
