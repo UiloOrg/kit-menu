@@ -13,8 +13,8 @@ export default defineUiloConfig({
       category: { 'zh-CN': '导航', 'en-US': 'Navigation' },
       examplesOrder: ['BasicDemo', 'HorizontalDemo', 'DisabledDemo', 'EventDemo', 'CollapsedDemo'],
       readmeBanner: {
-        light: './assets/uilo-kit-lockup.svg',
-        dark: './assets/uilo-kit-lockup-dark.svg',
+        light: '/brand/uilo-kit-lockup.svg',
+        dark: '/brand/uilo-kit-lockup-dark.svg',
         alt: 'Uilo Kit',
         width: 168,
       },

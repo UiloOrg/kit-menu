@@ -5,8 +5,8 @@ import { UMenu } from '@uilo/kit-menu';
 
 const active = ref('a');
 const items = [
-  { key: 'a', label: '概览' },
-  { key: 'b', label: '设置' },
+  { key: 'a', label: 'Overview' },
+  { key: 'b', label: 'Settings' },
 ];
 </script>
 
