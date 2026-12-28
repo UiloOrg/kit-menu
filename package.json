@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-menu",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Menu component for Uilo base-vue",
   "type": "module",
   "main": "./dist/index.js",
